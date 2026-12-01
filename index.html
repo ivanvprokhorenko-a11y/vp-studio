@@ -2,19 +2,28 @@
 <html lang="uk"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VP Studio</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VP Studio">
-<meta name="theme-color" content="#0a0a0b">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="icon" type="image/png" href="favicon.png?v=2">
-<link rel="manifest" href="manifest.json">
-<style>html,body{margin:0;height:100%;background:#0a0a0b;color:#d6d6da;font:15px -apple-system,system-ui,sans-serif}
-.w{min-height:100%;display:grid;place-items:center;text-align:center;padding:24px}img{width:96px;border-radius:22px}a{color:#fff}</style>
-</head><body><div class="w"><div><img src="icon-512.png" alt="VP Studio"><p>VP Studio — кабінет студії</p>
-<p><a href="https://script.google.com/macros/s/AKfycbzoQANgUnZh2Svll2MenBsHLOH6FpFPECTvvRJawqCOAzFrxW2sQlOGt9xJywecipuloA/exec">Якщо не відкрилось — натисніть тут</a></p>
-<p id="hint" style="display:none;color:#9c9ca2;font-size:14px">Натисніть «Поділитися» <b>⬆︎</b> → «На початковий екран» → «Додати». На екрані з’явиться іконка VP Studio.</p></div></div>
+<link rel="manifest" href="manifest.json?v=3">
+<style>
+html,body{margin:0;height:100%;background:#f6f6f4;overflow:hidden}
+@media (prefers-color-scheme:dark){html,body{background:#0a0a0b}}
+#app{position:fixed;left:0;right:0;top:env(safe-area-inset-top);bottom:0;width:100%;height:calc(100% - env(safe-area-inset-top));border:0;display:block}
+#hint{position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:5;background:#0a0a0b;color:#e9e9ec;border-radius:18px;padding:14px 16px;font:15px/1.4 -apple-system,system-ui,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.35);display:none}
+#hint b{color:#fff}#hint button{margin-top:10px;width:100%;border:0;border-radius:12px;padding:11px;font:600 15px -apple-system,system-ui;background:linear-gradient(115deg,#8a8a8f,#d9d9dc 28%,#fff 46%,#b7b7bc 64%,#6f6f74);color:#0a0a0b}
+</style>
+</head><body>
+<iframe id="app" title="VP Studio — кабінет студії" allow="clipboard-write"
+  src="https://script.google.com/macros/s/AKfycbzoQANgUnZh2Svll2MenBsHLOH6FpFPECTvvRJawqCOAzFrxW2sQlOGt9xJywecipuloA/exec"></iframe>
+<div id="hint">Додайте VP Studio на головний екран: натисніть <b>«Поділитися»</b> → <b>«На початковий екран»</b>, залиште увімкненим <b>«Відкрити як вебпрограму»</b> → <b>«Додати»</b>.<button onclick="this.parentNode.style.display='none'">Зрозуміло</button></div>
 <script>
-// Звичайне відкриття (у т.ч. з іконки на головному екрані) — одразу в кабінет.
-// Режим ?add=1 — сторінка лишається, щоб додати її на головний екран; адресу очищаємо, щоб іконка відкривала кабінет.
-if(/[?&]add=1/.test(location.search)){history.replaceState(null,'',location.pathname);document.getElementById('hint').style.display='block'}
-else location.replace('https://script.google.com/macros/s/AKfycbzoQANgUnZh2Svll2MenBsHLOH6FpFPECTvvRJawqCOAzFrxW2sQlOGt9xJywecipuloA/exec');
-</script></body></html>
+var standalone=(window.navigator.standalone===true)||(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches);
+if(/[?&]add=1/.test(location.search)){history.replaceState(null,'',location.pathname);if(!standalone)document.getElementById('hint').style.display='block'}
+</script>
+</body></html>
