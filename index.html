@@ -10,11 +10,11 @@
 <style>html,body{margin:0;height:100%;background:#0a0a0b;color:#d6d6da;font:15px -apple-system,system-ui,sans-serif}
 .w{min-height:100%;display:grid;place-items:center;text-align:center;padding:24px}img{width:96px;border-radius:22px}a{color:#fff}</style>
 </head><body><div class="w"><div><img src="icon-512.png" alt="VP Studio"><p>VP Studio — кабінет студії</p>
-<p><a href="https://sites.google.com/view/ai-targetolog-studio">Якщо не відкрилось — натисніть тут</a></p>
+<p><a href="https://script.google.com/macros/s/AKfycbzoQANgUnZh2Svll2MenBsHLOH6FpFPECTvvRJawqCOAzFrxW2sQlOGt9xJywecipuloA/exec">Якщо не відкрилось — натисніть тут</a></p>
 <p id="hint" style="display:none;color:#9c9ca2;font-size:14px">Натисніть «Поділитися» <b>⬆︎</b> → «На початковий екран» → «Додати». На екрані з’явиться іконка VP Studio.</p></div></div>
 <script>
 // Звичайне відкриття (у т.ч. з іконки на головному екрані) — одразу в кабінет.
 // Режим ?add=1 — сторінка лишається, щоб додати її на головний екран; адресу очищаємо, щоб іконка відкривала кабінет.
 if(/[?&]add=1/.test(location.search)){history.replaceState(null,'',location.pathname);document.getElementById('hint').style.display='block'}
-else location.replace('https://sites.google.com/view/ai-targetolog-studio');
+else location.replace('https://script.google.com/macros/s/AKfycbzoQANgUnZh2Svll2MenBsHLOH6FpFPECTvvRJawqCOAzFrxW2sQlOGt9xJywecipuloA/exec');
 </script></body></html>
