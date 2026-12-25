@@ -23,6 +23,18 @@ html,body{margin:0;height:100%;background:#f6f6f4;overflow:hidden}
   src="https://script.google.com/macros/s/AKfycbzoQANgUnZh2Svll2MenBsHLOH6FpFPECTvvRJawqCOAzFrxW2sQlOGt9xJywecipuloA/exec"></iframe>
 <div id="hint">Додайте VP Studio на головний екран: натисніть <b>«Поділитися»</b> → <b>«На початковий екран»</b>, залиште увімкненим <b>«Відкрити як вебпрограму»</b> → <b>«Додати»</b>.<button onclick="this.parentNode.style.display='none'">Зрозуміло</button></div>
 <script>
+// Пам'ять входу: ключ цього телефона і сесія зберігаються на домені застосунку (Safari не стирає це сховище),
+// а кабінет усередині отримує їх через postMessage. Відповідаємо лише сторінкам Apps Script.
+(function(){
+  var OK=/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/, KEY=/^ait_(dev|name|email|pinlen|token)$/;
+  function read(){try{return JSON.parse(localStorage.getItem('vp_store')||'{}')||{}}catch(e){return {}}}
+  window.addEventListener('message',function(e){
+    if(!OK.test(e.origin)||!e.data||typeof e.data!=='object')return;var d=e.data;
+    if(d.vp==='get'){e.source.postMessage({vp:'store',store:read()},e.origin)}
+    else if(d.vp==='set'&&KEY.test(d.k)){var s=read();if(d.v==null||d.v==='')delete s[d.k];else s[d.k]=String(d.v).slice(0,400);
+      try{localStorage.setItem('vp_store',JSON.stringify(s))}catch(err){}}
+  });
+})();
 var standalone=(window.navigator.standalone===true)||(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches);
 if(/[?&]add=1/.test(location.search)){history.replaceState(null,'',location.pathname);if(!standalone)document.getElementById('hint').style.display='block'}
 </script>
